@@ -32,6 +32,14 @@
   .station-name { font-size: 1.7em; font-weight: 900; color: #b3261e; margin: 4px 0; }
   .next { font-size: 0.95em; font-weight: bold; color: #b3261e; margin: 8px 0 0; }
 
+  .ios-alert {
+    background: #b3261e; color: #fff; border-radius: 12px; padding: 14px 14px 12px;
+    max-width: 440px; margin: 0 auto 14px; text-align: left; line-height: 1.55;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18); border: 3px solid #ffe27a;
+  }
+  .ios-alert .ttl { display: block; text-align: center; font-size: 1.2em; font-weight: 900; color: #ffe27a; margin-bottom: 6px; }
+  .ios-alert .big { font-size: 1.08em; font-weight: bold; }
+  .ios-alert small { display: block; margin-top: 6px; font-size: 0.85em; opacity: 0.95; }
   .warn {
     background: #fff1e0;
     border: 2px solid #f39800;
@@ -187,8 +195,15 @@
     return "<p class='next'>あと " + (nt.need - visited.length) + " 個で三角くじ " + nt.kuji + "回</p>";
   }
 
+  function iosAlert() {
+    return "<div class='ios-alert'><span class='ttl'>⚠ 読み取りはスマホの「カメラ」で</span>" +
+      "<span class='big'>QRコードは、毎回スマホの「カメラ」アプリで読み取ってください。</span><br>" +
+      "iPhoneの「コードスキャナー」やLINEなど、カメラ以外のアプリで読み取ると、スタンプの記録が残らなかったり、分かれたりします。</div>";
+  }
+
   function renderStart() {
     app.innerHTML =
+      iosAlert() +
       header() +
       "<div class='card'>" +
         "<div class='warn'><b>⚠ このタブは閉じないでください</b><br>" +
@@ -222,6 +237,7 @@
 
   function renderStamped(id, alreadyHad) {
     app.innerHTML =
+      iosAlert() +
       header() +
       "<div class='card'>" +
         "<div class='station-name'>" + stationName(id) + "</div>" +
